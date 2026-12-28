@@ -1,0 +1,786 @@
+{
+  "problem": {
+    "name": "Ночная зарядка электробусного депо (12 электробусов, 4 поста, 12 часов)",
+    "num_buses": 12,
+    "num_posts": 4,
+    "num_slots": 24,
+    "dt_hours": 0.5,
+    "substation_max_power_kw": 480.0
+  },
+  "solution": {
+    "method": "Simulated Annealing + Simplex (двухэтапный)",
+    "mode": "nominal",
+    "seed": 42,
+    "feasible": true,
+    "objective_value_rub": 9381.7426,
+    "energy_cost_rub": 9381.7426,
+    "penalty_cost_rub": 0.0,
+    "total_undercharge_kwh": 0.0,
+    "peak_substation_kw": 480.0,
+    "solve_time_sec": 0.5714,
+    "iterations": 220,
+    "simplex_scipy_diff_rub": 0.0
+  },
+  "constraint_checks": [
+    {
+      "code": "C1",
+      "name": "Достижение целевого SoC (энергобаланс)",
+      "satisfied": true,
+      "max_violation": 0.0,
+      "units": "кВт·ч",
+      "details": "Макс. недозаряд = 0.0000 кВт·ч; суммарный = 0.0000 кВт·ч"
+    },
+    {
+      "code": "C2",
+      "name": "Лимит мощности подстанции депо",
+      "satisfied": true,
+      "max_violation": 0.0,
+      "units": "кВт",
+      "details": "Пик нагрузки = 480.00 / 480.00 кВт"
+    },
+    {
+      "code": "C3",
+      "name": "Ограничения мощности постов, батарей и окон",
+      "satisfied": true,
+      "max_violation": 0.0,
+      "units": "кВт",
+      "details": "Макс. отклонение от допустимых границ мощности = 0.000000 кВт"
+    },
+    {
+      "code": "C4",
+      "name": "Исключительность использования поста",
+      "satisfied": true,
+      "max_violation": 0.0,
+      "units": "конфл.",
+      "details": "Наложений на одном посту = 0"
+    },
+    {
+      "code": "C5",
+      "name": "Соблюдение окон пребывания [a_i, d_i)",
+      "satisfied": true,
+      "max_violation": 0.0,
+      "units": "слот.",
+      "details": "Слотов вне окна пребывания = 0"
+    }
+  ],
+  "bus_schedules": [
+    {
+      "bus_id": "EB-01",
+      "route": "Т14",
+      "post_id": "P2",
+      "arrival_time": "20:00",
+      "departure_time": "05:00",
+      "window": [
+        "01:00",
+        "02:30"
+      ],
+      "required_energy_kwh": 204.0,
+      "delivered_energy_kwh": 204.0,
+      "undercharge_kwh": 0.0,
+      "active_slots": [
+        {
+          "slot": 10,
+          "time": "01:00",
+          "power_kw": 123.478,
+          "tariff_rub_per_kwh": 3.3
+        },
+        {
+          "slot": 11,
+          "time": "01:30",
+          "power_kw": 160.0,
+          "tariff_rub_per_kwh": 3.3
+        },
+        {
+          "slot": 12,
+          "time": "02:00",
+          "power_kw": 160.0,
+          "tariff_rub_per_kwh": 3.4
+        }
+      ]
+    },
+    {
+      "bus_id": "EB-02",
+      "route": "Т14",
+      "post_id": "P3",
+      "arrival_time": "20:30",
+      "departure_time": "05:30",
+      "window": [
+        "00:00",
+        "01:30"
+      ],
+      "required_energy_kwh": 186.0,
+      "delivered_energy_kwh": 186.0,
+      "undercharge_kwh": 0.0,
+      "active_slots": [
+        {
+          "slot": 8,
+          "time": "00:00",
+          "power_kw": 104.348,
+          "tariff_rub_per_kwh": 3.5
+        },
+        {
+          "slot": 9,
+          "time": "00:30",
+          "power_kw": 150.0,
+          "tariff_rub_per_kwh": 3.4
+        },
+        {
+          "slot": 10,
+          "time": "01:00",
+          "power_kw": 150.0,
+          "tariff_rub_per_kwh": 3.3
+        }
+      ]
+    },
+    {
+      "bus_id": "EB-03",
+      "route": "М3",
+      "post_id": "P4",
+      "arrival_time": "20:30",
+      "departure_time": "04:30",
+      "window": [
+        "02:00",
+        "04:30"
+      ],
+      "required_energy_kwh": 192.0,
+      "delivered_energy_kwh": 192.0,
+      "undercharge_kwh": 0.0,
+      "active_slots": [
+        {
+          "slot": 12,
+          "time": "02:00",
+          "power_kw": 121.978,
+          "tariff_rub_per_kwh": 3.4
+        },
+        {
+          "slot": 13,
+          "time": "02:30",
+          "power_kw": 150.0,
+          "tariff_rub_per_kwh": 3.5
+        },
+        {
+          "slot": 14,
+          "time": "03:00",
+          "power_kw": 150.0,
+          "tariff_rub_per_kwh": 3.7
+        }
+      ]
+    },
+    {
+      "bus_id": "EB-04",
+      "route": "М3",
+      "post_id": "P1",
+      "arrival_time": "21:00",
+      "departure_time": "06:00",
+      "window": [
+        "00:30",
+        "02:30"
+      ],
+      "required_energy_kwh": 208.0,
+      "delivered_energy_kwh": 208.0,
+      "undercharge_kwh": 0.0,
+      "active_slots": [
+        {
+          "slot": 9,
+          "time": "00:30",
+          "power_kw": 123.01,
+          "tariff_rub_per_kwh": 3.4
+        },
+        {
+          "slot": 10,
+          "time": "01:00",
+          "power_kw": 56.522,
+          "tariff_rub_per_kwh": 3.3
+        },
+        {
+          "slot": 11,
+          "time": "01:30",
+          "power_kw": 150.0,
+          "tariff_rub_per_kwh": 3.3
+        },
+        {
+          "slot": 12,
+          "time": "02:00",
+          "power_kw": 127.611,
+          "tariff_rub_per_kwh": 3.4
+        }
+      ]
+    },
+    {
+      "bus_id": "EB-05",
+      "route": "107",
+      "post_id": "P2",
+      "arrival_time": "21:00",
+      "departure_time": "05:00",
+      "window": [
+        "02:30",
+        "05:00"
+      ],
+      "required_energy_kwh": 210.0,
+      "delivered_energy_kwh": 210.0,
+      "undercharge_kwh": 0.0,
+      "active_slots": [
+        {
+          "slot": 13,
+          "time": "02:30",
+          "power_kw": 142.758,
+          "tariff_rub_per_kwh": 3.5
+        },
+        {
+          "slot": 14,
+          "time": "03:00",
+          "power_kw": 20.0,
+          "tariff_rub_per_kwh": 3.7
+        },
+        {
+          "slot": 15,
+          "time": "03:30",
+          "power_kw": 170.0,
+          "tariff_rub_per_kwh": 3.9
+        },
+        {
+          "slot": 16,
+          "time": "04:00",
+          "power_kw": 118.855,
+          "tariff_rub_per_kwh": 4.4
+        }
+      ]
+    },
+    {
+      "bus_id": "EB-06",
+      "route": "107",
+      "post_id": "P3",
+      "arrival_time": "21:30",
+      "departure_time": "06:30",
+      "window": [
+        "01:30",
+        "06:30"
+      ],
+      "required_energy_kwh": 231.0,
+      "delivered_energy_kwh": 231.0,
+      "undercharge_kwh": 0.0,
+      "active_slots": [
+        {
+          "slot": 11,
+          "time": "01:30",
+          "power_kw": 20.0,
+          "tariff_rub_per_kwh": 3.3
+        },
+        {
+          "slot": 12,
+          "time": "02:00",
+          "power_kw": 70.411,
+          "tariff_rub_per_kwh": 3.4
+        },
+        {
+          "slot": 13,
+          "time": "02:30",
+          "power_kw": 106.363,
+          "tariff_rub_per_kwh": 3.5
+        },
+        {
+          "slot": 14,
+          "time": "03:00",
+          "power_kw": 150.0,
+          "tariff_rub_per_kwh": 3.7
+        },
+        {
+          "slot": 15,
+          "time": "03:30",
+          "power_kw": 150.0,
+          "tariff_rub_per_kwh": 3.9
+        }
+      ]
+    },
+    {
+      "bus_id": "EB-07",
+      "route": "К21",
+      "post_id": "P4",
+      "arrival_time": "21:30",
+      "departure_time": "06:00",
+      "window": [
+        "00:30",
+        "02:00"
+      ],
+      "required_energy_kwh": 165.0,
+      "delivered_energy_kwh": 165.0,
+      "undercharge_kwh": 0.0,
+      "active_slots": [
+        {
+          "slot": 9,
+          "time": "00:30",
+          "power_kw": 58.696,
+          "tariff_rub_per_kwh": 3.4
+        },
+        {
+          "slot": 10,
+          "time": "01:00",
+          "power_kw": 150.0,
+          "tariff_rub_per_kwh": 3.3
+        },
+        {
+          "slot": 11,
+          "time": "01:30",
+          "power_kw": 150.0,
+          "tariff_rub_per_kwh": 3.3
+        }
+      ]
+    },
+    {
+      "bus_id": "EB-08",
+      "route": "К21",
+      "post_id": "P3",
+      "arrival_time": "22:00",
+      "departure_time": "07:00",
+      "window": [
+        "22:00",
+        "00:00"
+      ],
+      "required_energy_kwh": 210.0,
+      "delivered_energy_kwh": 210.0,
+      "undercharge_kwh": 0.0,
+      "active_slots": [
+        {
+          "slot": 4,
+          "time": "22:00",
+          "power_kw": 6.522,
+          "tariff_rub_per_kwh": 7.9
+        },
+        {
+          "slot": 5,
+          "time": "22:30",
+          "power_kw": 150.0,
+          "tariff_rub_per_kwh": 7.2
+        },
+        {
+          "slot": 6,
+          "time": "23:00",
+          "power_kw": 150.0,
+          "tariff_rub_per_kwh": 4.1
+        },
+        {
+          "slot": 7,
+          "time": "23:30",
+          "power_kw": 150.0,
+          "tariff_rub_per_kwh": 3.8
+        }
+      ]
+    },
+    {
+      "bus_id": "EB-09",
+      "route": "58",
+      "post_id": "P1",
+      "arrival_time": "22:30",
+      "departure_time": "07:00",
+      "window": [
+        "02:30",
+        "07:00"
+      ],
+      "required_energy_kwh": 182.4,
+      "delivered_energy_kwh": 182.4,
+      "undercharge_kwh": 0.0,
+      "active_slots": [
+        {
+          "slot": 13,
+          "time": "02:30",
+          "power_kw": 80.879,
+          "tariff_rub_per_kwh": 3.5
+        },
+        {
+          "slot": 14,
+          "time": "03:00",
+          "power_kw": 160.0,
+          "tariff_rub_per_kwh": 3.7
+        },
+        {
+          "slot": 15,
+          "time": "03:30",
+          "power_kw": 160.0,
+          "tariff_rub_per_kwh": 3.9
+        }
+      ]
+    },
+    {
+      "bus_id": "EB-10",
+      "route": "58",
+      "post_id": "P4",
+      "arrival_time": "23:00",
+      "departure_time": "07:30",
+      "window": [
+        "23:00",
+        "00:30"
+      ],
+      "required_energy_kwh": 201.6,
+      "delivered_energy_kwh": 201.6,
+      "undercharge_kwh": 0.0,
+      "active_slots": [
+        {
+          "slot": 6,
+          "time": "23:00",
+          "power_kw": 150.0,
+          "tariff_rub_per_kwh": 4.1
+        },
+        {
+          "slot": 7,
+          "time": "23:30",
+          "power_kw": 150.0,
+          "tariff_rub_per_kwh": 3.8
+        },
+        {
+          "slot": 8,
+          "time": "00:00",
+          "power_kw": 143.077,
+          "tariff_rub_per_kwh": 3.5
+        }
+      ]
+    },
+    {
+      "bus_id": "EB-11",
+      "route": "Т9",
+      "post_id": "P1",
+      "arrival_time": "23:00",
+      "departure_time": "07:30",
+      "window": [
+        "23:00",
+        "00:30"
+      ],
+      "required_energy_kwh": 150.0,
+      "delivered_energy_kwh": 150.0,
+      "undercharge_kwh": 0.0,
+      "active_slots": [
+        {
+          "slot": 6,
+          "time": "23:00",
+          "power_kw": 150.0,
+          "tariff_rub_per_kwh": 4.1
+        },
+        {
+          "slot": 7,
+          "time": "23:30",
+          "power_kw": 93.512,
+          "tariff_rub_per_kwh": 3.8
+        },
+        {
+          "slot": 8,
+          "time": "00:00",
+          "power_kw": 82.575,
+          "tariff_rub_per_kwh": 3.5
+        }
+      ]
+    },
+    {
+      "bus_id": "EB-12",
+      "route": "Т9",
+      "post_id": "P2",
+      "arrival_time": "23:30",
+      "departure_time": "08:00",
+      "window": [
+        "23:30",
+        "01:00"
+      ],
+      "required_energy_kwh": 177.0,
+      "delivered_energy_kwh": 177.0,
+      "undercharge_kwh": 0.0,
+      "active_slots": [
+        {
+          "slot": 7,
+          "time": "23:30",
+          "power_kw": 86.488,
+          "tariff_rub_per_kwh": 3.8
+        },
+        {
+          "slot": 8,
+          "time": "00:00",
+          "power_kw": 150.0,
+          "tariff_rub_per_kwh": 3.5
+        },
+        {
+          "slot": 9,
+          "time": "00:30",
+          "power_kw": 148.294,
+          "tariff_rub_per_kwh": 3.4
+        }
+      ]
+    }
+  ],
+  "total_power_by_slot_kw": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6.522,
+    150.0,
+    450.0,
+    480.0,
+    480.0,
+    480.0,
+    480.0,
+    480.0,
+    480.0,
+    480.0,
+    480.0,
+    480.0,
+    118.855,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "effective_tariffs_rub_per_kwh": [
+    9.4,
+    9.4,
+    8.8,
+    8.8,
+    7.9,
+    7.2,
+    4.1,
+    3.8,
+    3.5,
+    3.4,
+    3.3,
+    3.3,
+    3.4,
+    3.5,
+    3.7,
+    3.9,
+    4.4,
+    5.2,
+    7.6,
+    8.3,
+    9.1,
+    9.6,
+    9.9,
+    9.5
+  ],
+  "convergence_history": [
+    14866.91,
+    14340.45,
+    13672.16,
+    13370.86,
+    12160.94,
+    12160.94,
+    12108.38,
+    12108.38,
+    12108.38,
+    12108.38,
+    12108.38,
+    11181.44,
+    11181.44,
+    11181.44,
+    10877.07,
+    10861.55,
+    10861.55,
+    10861.55,
+    10861.55,
+    10861.55,
+    10861.55,
+    10861.55,
+    10861.55,
+    10711.13,
+    10164.2,
+    10164.2,
+    10164.2,
+    10164.2,
+    10164.2,
+    10164.2,
+    10164.2,
+    10164.2,
+    10164.2,
+    10164.2,
+    10164.2,
+    10164.2,
+    10164.2,
+    10164.2,
+    10164.2,
+    10164.2,
+    10164.2,
+    10164.2,
+    10164.2,
+    10164.2,
+    10164.2,
+    10164.2,
+    10164.2,
+    9923.83,
+    9923.11,
+    9923.11,
+    9923.11,
+    9923.11,
+    9923.11,
+    9896.3,
+    9896.3,
+    9896.3,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9771.64,
+    9529.27,
+    9529.27,
+    9529.27,
+    9529.27,
+    9529.27,
+    9529.27,
+    9529.27,
+    9529.27,
+    9529.27,
+    9529.27,
+    9529.27,
+    9529.27,
+    9529.27,
+    9529.27,
+    9529.27,
+    9529.27,
+    9529.27,
+    9529.27,
+    9514.37,
+    9514.37,
+    9394.0,
+    9394.0,
+    9394.0,
+    9394.0,
+    9394.0,
+    9394.0,
+    9394.0,
+    9394.0,
+    9394.0,
+    9394.0,
+    9394.0,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74,
+    9381.74
+  ],
+  "notes": [
+    "SA: итераций=220, принято переходов=96, всего итераций симплекс-метода=10949",
+    "Параметры охлаждения: T0=2500.0, cooling=0.975, Tmin=5.0",
+    "Итоговые очереди по постам: P1: ['EB-11', 'EB-04', 'EB-09']; P2: ['EB-12', 'EB-01', 'EB-05']; P3: ['EB-08', 'EB-02', 'EB-06']; P4: ['EB-10', 'EB-07', 'EB-03']"
+  ]
+}

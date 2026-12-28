@@ -1,0 +1,76 @@
+{
+  "substation_sweep": [
+    {
+      "substation_kw": 360.0,
+      "energy_cost_rub": 10932.150231955984,
+      "undercharge_kwh": 0.0,
+      "feasible": true,
+      "peak_kw": 360.00000000000006
+    },
+    {
+      "substation_kw": 420.0,
+      "energy_cost_rub": 9721.632060786338,
+      "undercharge_kwh": 0.0,
+      "feasible": true,
+      "peak_kw": 420.0
+    },
+    {
+      "substation_kw": 480.0,
+      "energy_cost_rub": 9381.742582802894,
+      "undercharge_kwh": 0.0,
+      "feasible": true,
+      "peak_kw": 480.0
+    },
+    {
+      "substation_kw": 540.0,
+      "energy_cost_rub": 9346.860379452246,
+      "undercharge_kwh": 0.0,
+      "feasible": true,
+      "peak_kw": 540.0
+    },
+    {
+      "substation_kw": 620.0,
+      "energy_cost_rub": 9509.099972257756,
+      "undercharge_kwh": 0.0,
+      "feasible": true,
+      "peak_kw": 620.0
+    }
+  ],
+  "soc_sweep": [
+    {
+      "required_soc": 0.75,
+      "energy_cost_rub": 6650.32876100057,
+      "undercharge_kwh": 0.0,
+      "feasible": true,
+      "total_req_kwh": 1736.0
+    },
+    {
+      "required_soc": 0.8,
+      "energy_cost_rub": 7458.038900790654,
+      "undercharge_kwh": 0.0,
+      "feasible": true,
+      "total_req_kwh": 1925.0
+    },
+    {
+      "required_soc": 0.85,
+      "energy_cost_rub": 8283.79197170291,
+      "undercharge_kwh": 0.0,
+      "feasible": true,
+      "total_req_kwh": 2114.0
+    },
+    {
+      "required_soc": 0.9,
+      "energy_cost_rub": 9315.458846436406,
+      "undercharge_kwh": 0.0,
+      "feasible": true,
+      "total_req_kwh": 2303.0
+    },
+    {
+      "required_soc": 0.95,
+      "energy_cost_rub": 10322.283756916293,
+      "undercharge_kwh": 0.0,
+      "feasible": true,
+      "total_req_kwh": 2492.0
+    }
+  ]
+}

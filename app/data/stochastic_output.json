@@ -1,0 +1,41 @@
+{
+  "mc_scenarios": 200,
+  "modes": {
+    "mean": {
+      "plan_cost_rub": 9196.46,
+      "plan_undercharge_kwh": 0.0,
+      "mc": {
+        "mean_energy_cost_rub": 9019.2684,
+        "p95_energy_cost_rub": 9588.7362,
+        "mean_undercharge_kwh": 45.3642,
+        "max_undercharge_kwh": 216.8,
+        "undercharge_risk_pct": 68.0,
+        "mean_total_objective": 20360.32
+      }
+    },
+    "expected": {
+      "plan_cost_rub": 10001.44,
+      "plan_undercharge_kwh": 0.0,
+      "mc": {
+        "mean_energy_cost_rub": 9817.2315,
+        "p95_energy_cost_rub": 10380.6086,
+        "mean_undercharge_kwh": 20.1713,
+        "max_undercharge_kwh": 155.5,
+        "undercharge_risk_pct": 56.5,
+        "mean_total_objective": 14860.044
+      }
+    },
+    "minimax": {
+      "plan_cost_rub": 10578.65,
+      "plan_undercharge_kwh": 0.0,
+      "mc": {
+        "mean_energy_cost_rub": 9198.1642,
+        "p95_energy_cost_rub": 9707.7339,
+        "mean_undercharge_kwh": 0.0,
+        "max_undercharge_kwh": 0.0,
+        "undercharge_risk_pct": 0.0,
+        "mean_total_objective": 9198.1642
+      }
+    }
+  }
+}

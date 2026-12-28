@@ -1,0 +1,18 @@
+{
+  "sa": {
+    "cost_rub": 9381.74,
+    "objective_rub": 9381.74,
+    "undercharge_kwh": 0.0,
+    "feasible": true,
+    "time_sec": 0.5617,
+    "scipy_diff": 0.0
+  },
+  "ga": {
+    "cost_rub": 9449.08,
+    "objective_rub": 9449.08,
+    "undercharge_kwh": 0.0,
+    "feasible": true,
+    "time_sec": 0.4652,
+    "scipy_diff": 0.0
+  }
+}
