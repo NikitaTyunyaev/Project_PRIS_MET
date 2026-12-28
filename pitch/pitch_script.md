@@ -2,9 +2,8 @@
 
 **Проект:** ElectroDepot Optimizer  
 **Автор:** Тюняев Никита Сергеевич, K3341  
+**Репозиторий:** https://github.com/NikitaTyunyaev/Project_PRIS_MET  
 **Презентация:** [`pitch/pitch_deck.pptx`](pitch_deck.pptx) (4 слайда, 16:9)
-
-> **Перед защитой:** вставьте фактическую ссылку на ваш GitHub/GitLab-репозиторий на слайд 1 и слайд 4 (сейчас отмечена заглушкой `<URL_РЕПОЗИТОРИЯ>`).
 
 ---
 
