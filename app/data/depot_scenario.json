@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "name": "Ночная зарядка электробусного депо (12 электробусов, 4 поста, 12 часов)",
+    "version": "1.0",
+    "description": "Типовой сценарий депо: параметры батарей ориентированы на серийные электробусы (ЛиАЗ-6274 / КАМАЗ-6282, 300-350 кВт*ч), тарифный профиль — трёхзонный с ночным минимумом.",
+    "source": "Открытые технические характеристики электробусов (КАМАЗ-6282 / ЛиАЗ-6274) и типовой трёхзонный профиль тарифа на электроэнергию для юрлиц (оценка 2025-2026 гг.)"
+  },
+  "horizon": {
+    "num_slots": 24,
+    "dt_hours": 0.5,
+    "start_time": "20:00"
+  },
+  "substation": {
+    "max_power_kw": 480.0,
+    "undercharge_penalty_rub_per_kwh": 250.0
+  },
+  "posts": [
+    { "id": "P1", "name": "Пост №1 (быстрый)", "max_power_kw": 180.0 },
+    { "id": "P2", "name": "Пост №2 (быстрый)", "max_power_kw": 180.0 },
+    { "id": "P3", "name": "Пост №3 (стандарт)", "max_power_kw": 150.0 },
+    { "id": "P4", "name": "Пост №4 (стандарт)", "max_power_kw": 150.0 }
+  ],
+  "tariffs": {
+    "base_rub_per_kwh": [
+      9.40, 9.40,
+      8.80, 8.80,
+      7.90, 7.20,
+      4.10, 3.80, 3.50, 3.40, 3.30, 3.30,
+      3.40, 3.50, 3.70, 3.90,
+      4.40, 5.20,
+      7.60, 8.30,
+      9.10, 9.60, 9.90, 9.50
+    ],
+    "volatility_std": 0.10,
+    "worst_case_multiplier": 1.15
+  },
+  "stochastic": {
+    "delay_slots_probs": {
+      "0": 0.45,
+      "1": 0.30,
+      "2": 0.15,
+      "3": 0.10
+    },
+    "mc_scenarios": 200
+  },
+  "buses": [
+    { "id": "EB-01", "route": "Т14", "arrival_slot": 0, "max_delay_slots": 3, "departure_slot": 18, "battery_kwh": 300.0, "initial_soc": 0.22, "required_soc": 0.90, "max_power_kw": 160.0, "efficiency": 0.92 },
+    { "id": "EB-02", "route": "Т14", "arrival_slot": 1, "max_delay_slots": 3, "departure_slot": 19, "battery_kwh": 300.0, "initial_soc": 0.28, "required_soc": 0.90, "max_power_kw": 160.0, "efficiency": 0.92 },
+    { "id": "EB-03", "route": "М3",  "arrival_slot": 1, "max_delay_slots": 2, "departure_slot": 17, "battery_kwh": 320.0, "initial_soc": 0.30, "required_soc": 0.90, "max_power_kw": 150.0, "efficiency": 0.91 },
+    { "id": "EB-04", "route": "М3",  "arrival_slot": 2, "max_delay_slots": 3, "departure_slot": 20, "battery_kwh": 320.0, "initial_soc": 0.25, "required_soc": 0.90, "max_power_kw": 150.0, "efficiency": 0.91 },
+    { "id": "EB-05", "route": "107", "arrival_slot": 2, "max_delay_slots": 3, "departure_slot": 18, "battery_kwh": 350.0, "initial_soc": 0.32, "required_soc": 0.92, "max_power_kw": 180.0, "efficiency": 0.93 },
+    { "id": "EB-06", "route": "107", "arrival_slot": 3, "max_delay_slots": 2, "departure_slot": 21, "battery_kwh": 350.0, "initial_soc": 0.26, "required_soc": 0.92, "max_power_kw": 180.0, "efficiency": 0.93 },
+    { "id": "EB-07", "route": "К21", "arrival_slot": 3, "max_delay_slots": 3, "departure_slot": 20, "battery_kwh": 300.0, "initial_soc": 0.35, "required_soc": 0.90, "max_power_kw": 150.0, "efficiency": 0.92 },
+    { "id": "EB-08", "route": "К21", "arrival_slot": 4, "max_delay_slots": 3, "departure_slot": 22, "battery_kwh": 300.0, "initial_soc": 0.20, "required_soc": 0.90, "max_power_kw": 150.0, "efficiency": 0.92 },
+    { "id": "EB-09", "route": "58",  "arrival_slot": 5, "max_delay_slots": 2, "departure_slot": 22, "battery_kwh": 320.0, "initial_soc": 0.33, "required_soc": 0.90, "max_power_kw": 160.0, "efficiency": 0.91 },
+    { "id": "EB-10", "route": "58",  "arrival_slot": 6, "max_delay_slots": 3, "departure_slot": 23, "battery_kwh": 320.0, "initial_soc": 0.27, "required_soc": 0.90, "max_power_kw": 160.0, "efficiency": 0.91 },
+    { "id": "EB-11", "route": "Т9",  "arrival_slot": 6, "max_delay_slots": 2, "departure_slot": 23, "battery_kwh": 300.0, "initial_soc": 0.40, "required_soc": 0.90, "max_power_kw": 150.0, "efficiency": 0.92 },
+    { "id": "EB-12", "route": "Т9",  "arrival_slot": 7, "max_delay_slots": 3, "departure_slot": 24, "battery_kwh": 300.0, "initial_soc": 0.31, "required_soc": 0.90, "max_power_kw": 150.0, "efficiency": 0.92 }
+  ]
+}
