@@ -1,0 +1,12 @@
+stateDiagram-v2
+  [*] --> Idle
+  Idle --> Validating : загрузка JSON / POST /api/solve
+  Validating --> ValidationFailed : ошибка схемы или окон
+  ValidationFailed --> Idle : исправление входа
+  Validating --> Optimizing : входные данные корректны
+  Optimizing --> CheckingConstraints : этап 1+2 завершён
+  CheckingConstraints --> CompletedFeasible : C1–C5 выполнены
+  CheckingConstraints --> CompletedUndercharged : есть недозаряд u_i > 0
+  CompletedFeasible --> Exported : сохранение JSON/CSV/PNG
+  CompletedUndercharged --> Exported : экспорт с предупреждением
+  Exported --> [*]

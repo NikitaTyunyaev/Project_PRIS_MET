@@ -1,0 +1,22 @@
+sequenceDiagram
+  actor U as Диспетчер / Аналитик
+  participant GW as HTTP API / CLI Gateway
+  participant VAL as Model & Validator
+  participant SA as SimulatedAnnealingOptimizer
+  participant DEC as ScheduleDecoder
+  participant LP as BoundedSimplexSolver
+  participant VIZ as Visualization & Reporting
+  U->>GW: Запрос расчёта (scenario, method=sa, mode, seed)
+  GW->>VAL: load_problem() & validate_problem_dict()
+  VAL-->>GW: DepotProblem (или ValidationError)
+  GW->>SA: solve(problem, params)
+  loop k = 1..K_max
+    SA->>SA: _mutate_state() (move/swap/reorder)
+    SA->>DEC: decode_schedule(bus_post, post_orders)
+    DEC-->>SA: ScheduleAssignment (y_{i,t})
+    SA->>LP: solve_power_allocation_lp(y, tariffs, P_sub)
+    LP-->>SA: LPResult (cost, p_{i,t}, u_i)
+  end
+  SA->>GW: SolutionResult (C1–C5 + сверка SciPy)
+  GW->>VIZ: export JSON / CSV / PNG
+  VIZ-->>U: Оптимальный план, журнал и графики

@@ -1,0 +1,14 @@
+classDiagram
+  class LPResult {
+    +bool success
+    +str status
+    +ndarray x
+    +float fun
+    +int iterations
+  }
+  class BoundedSimplexSolver {
+    +solve_bounded_lp(c, A_eq, b_eq, upper, initial_basis) LPResult
+    +_bounded_simplex_phase(A, b, c, upper, basis, at_upper) tuple
+    +solve_power_allocation_lp(availability, bus_post, ...) tuple
+  }
+  BoundedSimplexSolver --> LPResult : возвращает

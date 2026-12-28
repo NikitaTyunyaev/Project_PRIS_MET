@@ -1,0 +1,17 @@
+C4Component
+  title C4 Level 3: Components — Optimization Engine
+  Component(val, "Model & Validator", "src/models.py", "DepotProblem, Bus, Post, строгая валидация")
+  Component(orch, "Hybrid Orchestrator", "src/optimizers/hybrid.py", "Фабрика решателей, C1–C5, SciPy, SAA, чувствительность")
+  Component(base, "Optimizer Interface", "src/optimizers/base.py", "Абстрактный контракт solve(problem, params)")
+  Component(sa, "SimulatedAnnealingOptimizer", "src/optimizers/simulated_annealing.py", "Метаэвристика имитации отжига (этап 1)")
+  Component(ga, "GeneticAlgorithmOptimizer", "src/optimizers/genetic.py", "Генетический алгоритм (альтернатива этапа 1)")
+  Component(dec, "ScheduleDecoder", "src/optimizers/schedule_builder.py", "Непересекающиеся окна постов [start, end)")
+  Component(lp, "BoundedSimplexSolver", "src/optimizers/simplex.py", "Собственный двухфазный симплекс-метод (этап 2)")
+  Rel(orch, base, "Вызывает через единый интерфейс", "Python")
+  Rel(sa, base, "Реализует", "Наследование")
+  Rel(ga, base, "Реализует", "Наследование")
+  Rel(sa, dec, "Декодирует состояние", "Python")
+  Rel(ga, dec, "Декодирует особь", "Python")
+  Rel(sa, lp, "Оценивает мощности ЛП", "NumPy")
+  Rel(ga, lp, "Оценивает мощности ЛП", "NumPy")
+  Rel(orch, val, "Проверяет вход и ограничения", "Python")

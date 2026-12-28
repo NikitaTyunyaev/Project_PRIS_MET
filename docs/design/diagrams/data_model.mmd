@@ -1,0 +1,9 @@
+erDiagram
+  DEPOT_SCENARIO ||--|{ POST : contains
+  DEPOT_SCENARIO ||--|{ BUS : schedules
+  DEPOT_SCENARIO ||--|{ TARIFF_SLOT : prices
+  DEPOT_SCENARIO ||--o{ RUN_RESULT : produces
+  RUN_RESULT ||--|{ BUS_ALLOCATION : assigns
+  RUN_RESULT ||--|{ CONSTRAINT_CHECK : verifies
+  POST ||--o{ BUS_ALLOCATION : hosts
+  BUS ||--o{ BUS_ALLOCATION : receives

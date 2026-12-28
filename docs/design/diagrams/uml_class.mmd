@@ -1,0 +1,32 @@
+classDiagram
+  class Optimizer {
+    <<abstract>>
+    +name() str
+    +solve(problem: DepotProblem, params: dict) SolutionResult
+  }
+  class SimulatedAnnealingOptimizer {
+    +solve(problem, params) SolutionResult
+    -_mutate_state(rng, bus_post, orders, n_posts)
+  }
+  class GeneticAlgorithmOptimizer {
+    +solve(problem, params) SolutionResult
+  }
+  class DepotProblem {
+    +num_slots: int
+    +dt_hours: float
+    +substation_max_power_kw: float
+    +buses: tuple~Bus~
+    +posts: tuple~Post~
+    +effective_arrivals(mode) list
+  }
+  class SolutionResult {
+    +method_name: str
+    +energy_cost_rub: float
+    +total_undercharge_kwh: float
+    +feasible: bool
+    +constraint_checks: list
+  }
+  Optimizer <|-- SimulatedAnnealingOptimizer
+  Optimizer <|-- GeneticAlgorithmOptimizer
+  Optimizer ..> DepotProblem : uses
+  Optimizer ..> SolutionResult : creates

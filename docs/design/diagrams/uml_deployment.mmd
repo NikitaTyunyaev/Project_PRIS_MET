@@ -1,0 +1,20 @@
+flowchart LR
+  subgraph Client["Узел: Рабочая станция диспетчера"]
+    B["Браузер (Web UI SPA)"]
+    T["Терминал (CLI electrodepot)"]
+  end
+  subgraph Server["Узел: Локальный сервер / Контейнер Python 3.11"]
+    API["HTTP API (src.web :8000)"]
+    ENG["Optimization Engine (src.optimizers)"]
+    VIZ["Matplotlib Renderer (src.visualize)"]
+  end
+  subgraph Disk["Узел: Файловая система"]
+    DATA["/app/data (JSON, Schema, CSV)"]
+    OUT["/docs/diagrams (PNG)"]
+  end
+  B -->|HTTP JSON| API
+  T -->|In-process| ENG
+  API --> ENG
+  ENG --> VIZ
+  API -->|File I/O| DATA
+  VIZ -->|PNG| OUT

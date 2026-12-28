@@ -1,0 +1,17 @@
+C4Container
+  title C4 Level 2: Containers — ElectroDepot Optimizer
+  Person(user, "Диспетчер / Аналитик")
+  System_Boundary(b, "ElectroDepot Optimizer") {
+    Container(web, "Web UI (SPA)", "HTML/CSS/JS", "Интерактивный выбор сценария, диаграмма Ганта, таблицы")
+    Container(api, "HTTP API & CLI Gateway", "Python 3.11 (http.server / argparse)", "Валидация запросов, маршрутизация, экспорт")
+    Container(core, "Optimization Engine", "Python 3.11 + NumPy", "Оркестратор, SA, GA, декодер окон, Симплекс-метод")
+    Container(viz, "Visualization & Reporting", "Matplotlib + CSV/JSON", "Построение PNG-графиков, логов и таблиц")
+    ContainerDb(fs, "Data & Output Store", "Файловая система (JSON/CSV/PNG)", "Сценарии, JSON Schema, результаты, логи")
+  }
+  Rel(user, web, "Работает в браузере", "HTTP")
+  Rel(user, api, "Запускает команды", "CLI")
+  Rel(web, api, "Вызывает расчёт", "REST JSON POST /api/solve")
+  Rel(api, core, "Запускает Optimizer.solve()", "In-process Python")
+  Rel(api, viz, "Генерирует графики/отчёты", "In-process Python")
+  Rel(api, fs, "Читает сценарии / сохраняет результаты", "File I/O")
+  Rel(viz, fs, "Сохраняет PNG-графики", "File I/O")

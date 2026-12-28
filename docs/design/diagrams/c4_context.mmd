@@ -1,0 +1,11 @@
+C4Context
+  title C4 Level 1: System Context — ElectroDepot Optimizer
+  Person(disp, "Диспетчер депо", "Загружает сценарии, получает план зарядки постов")
+  Person(analyst, "Инженер-энергетик", "Сравнивает режимы случайности, анализирует чувствительность")
+  System(sys, "ElectroDepot Optimizer", "Двухэтапная система оптимизации расписания и мощности зарядки электробусов")
+  System_Ext(files, "Файлы сценариев JSON/CSV", "Параметры электробусов, постов, тарифов и распределения задержек")
+  System_Ext(scipy, "SciPy HiGHS (опционально)", "Независимая перекрёстная проверка ЛП")
+  Rel(disp, sys, "Управляет расчётом и просматривает Ганта", "HTTP / CLI")
+  Rel(analyst, sys, "Запускает compare / stochastic / sensitivity", "CLI / REST API")
+  Rel(sys, files, "Читает входные данные и пишет отчёты", "JSON / CSV / PNG")
+  Rel(sys, scipy, "Сверяет решение симплекс-метода", "Python API")
